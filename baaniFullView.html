@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Focus Assist for Paath</title>
+  <link rel="icon" type="image/png" href="tab-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function(){var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t;})();
+  </script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="back-btn" aria-label="Back">&larr;</a>
+    <h1 id="baani-title">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...</h1>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+  </header>
+
+  <main id="chunks-container" class="chunks-container">
+    <div class="loading" id="loading">ਪਾਠ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/baaniView.js"></script>
+</body>
+</html>

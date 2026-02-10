@@ -1,0 +1,213 @@
+/* ===== Base Reset ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Theme Variables ===== */
+:root {
+  --color-red: #d93025;
+  --color-green: #1e8e3e;
+  --color-green-fill: #1e8e3e;
+  --font-gurmukhi: 'Noto Sans Gurmukhi', sans-serif;
+  --radius: 12px;
+  --transition: 0.3s ease;
+
+  /* Light mode defaults */
+  --color-bg: #ffffff;
+  --color-surface: #f2f2f2;
+  --color-text: #1a1a1a;
+  --color-text-muted: #666;
+  --color-divider: #ddd;
+}
+
+/* Auto: follow system preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-red: #f28b82;
+    --color-green: #81c995;
+    --color-green-fill: #2e7d32;
+    --color-bg: #1c1c1c;
+    --color-surface: #2a2a2a;
+    --color-text: #e8e8e8;
+    --color-text-muted: #999;
+    --color-divider: #3a3a3a;
+  }
+}
+
+/* Manual dark override */
+:root[data-theme="dark"] {
+  --color-red: #f28b82;
+  --color-green: #81c995;
+  --color-green-fill: #2e7d32;
+  --color-bg: #1c1c1c;
+  --color-surface: #2a2a2a;
+  --color-text: #e8e8e8;
+  --color-text-muted: #999;
+  --color-divider: #3a3a3a;
+}
+
+/* ===== Global ===== */
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-gurmukhi);
+  min-height: 100vh;
+  padding: 0 16px env(safe-area-inset-bottom, 0);
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20px 0 16px;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 10px;
+  font-size: 1.3rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* ===== Section Labels ===== */
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  padding: 20px 0 8px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--color-divider);
+  margin: 8px 0;
+}
+
+/* ===== Baani List (index page) ===== */
+.baani-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 32px;
+}
+
+.baani-card {
+  display: block;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.baani-card:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* ===== Chunk Buttons (detail page) ===== */
+.chunks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 32px;
+}
+
+.chunk-btn {
+  width: 100%;
+  padding: 18px 16px;
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-red);
+  font-family: var(--font-gurmukhi);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.chunk-btn.completed {
+  background: var(--color-green-fill);
+  border-color: var(--color-green-fill);
+  color: #fff;
+}
+
+.chunk-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Loading ===== */
+.loading {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.error-msg {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--color-red);
+  font-size: 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 600px) {
+  body {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
